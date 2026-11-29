@@ -3,6 +3,8 @@ package com.otectus.runicskills.common.command;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.StringArgumentType;
+import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+import com.mojang.brigadier.suggestion.SuggestionProvider;
 import com.mojang.brigadier.tree.LiteralCommandNode;
 import com.otectus.runicskills.common.capability.SkillCapability;
 import com.otectus.runicskills.common.progression.PlayerClass;
@@ -12,18 +14,39 @@ import com.otectus.runicskills.registry.RegistryTitles;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 
+import java.util.Arrays;
+
 public final class ClassCommand {
     private ClassCommand() {}
 
+    // Sugerencias automáticas al presionar Tab (imanity, dwarf, flugel, warbeast, elf)
+    private static final SuggestionProvider<CommandSourceStack> RACE_SUGGESTIONS = (context, builder) ->
+            SharedSuggestionProvider.suggest(
+                    Arrays.stream(PlayerClass.values())
+                            .filter(c -> c != PlayerClass.UNSELECTED)
+                            .map(PlayerClass::id),
+                    builder
+            );
+
     public static LiteralCommandNode<CommandSourceStack> register(CommandDispatcher<CommandSourceStack> dispatcher) {
-        return dispatcher.register(Commands.literal("class")
+        LiteralCommandNode<CommandSourceStack> classNode = dispatcher.register(buildCommand("class"));
+        // Registra también /race y /raza apuntando al mismo comando
+        dispatcher.register(buildCommand("race"));
+        dispatcher.register(buildCommand("raza"));
+        return classNode;
+    }
+
+    private static LiteralArgumentBuilder<CommandSourceStack> buildCommand(String literal) {
+        return Commands.literal(literal)
                 .then(Commands.literal("choose")
-                        .then(Commands.argument("class", StringArgumentType.word())
-                                .executes(context -> choose(context.getSource(), StringArgumentType.getString(context, "class")))))
+                        .then(Commands.argument("race", StringArgumentType.word())
+                                .suggests(RACE_SUGGESTIONS)
+                                .executes(context -> choose(context.getSource(), StringArgumentType.getString(context, "race")))))
                 .then(Commands.literal("get")
                         .executes(context -> show(context.getSource(), context.getSource().getPlayerOrException()))
                         .then(Commands.argument("player", EntityArgument.player())
@@ -32,9 +55,10 @@ public final class ClassCommand {
                 .then(Commands.literal("set")
                         .requires(source -> source.hasPermission(2))
                         .then(Commands.argument("player", EntityArgument.player())
-                                .then(Commands.argument("class", StringArgumentType.word())
+                                .then(Commands.argument("race", StringArgumentType.word())
+                                        .suggests(RACE_SUGGESTIONS)
                                         .executes(context -> set(context.getSource(), EntityArgument.getPlayer(context, "player"),
-                                                StringArgumentType.getString(context, "class"), true))))));
+                                                StringArgumentType.getString(context, "race"), true)))));
     }
 
     public static void notifyIfUnselected(ServerPlayer player) {
