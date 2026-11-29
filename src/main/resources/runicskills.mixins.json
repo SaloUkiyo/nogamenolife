@@ -1,0 +1,51 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.otectus.runicskills.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "plugin": "com.otectus.runicskills.mixin.RunicSkillsMixinPlugin",
+  "refmap": "runicskills.refmap.json",
+  "client": [
+    "MixForgeGui",
+    "MixPlayerRenderer",
+    "MixInventoryScreen",
+    "MixGunItem",
+    "MixTargetFinder"
+  ],
+  "mixins": [
+    "MixItemStack",
+    "MixLivingEntity",
+    "MixPlayer",
+    "MixPowderSnowBlock",
+    "MixShulkerBullet",
+    "MixVillager",
+    "MixCraftingMenu",
+    "MixEnchantmentMenu",
+    "MixExperienceOrb",
+    "MixTrueInvisibilityEffect",
+    "MixAbstractMagicProjectile",
+    "MixCreeperHeadProjectile",
+    "MixThrownPotion",
+    "MixBrewingStandBlockEntity",
+    "MixGrindstoneMenu",
+    "MixAnvilMenu",
+    "MixAbstractContainerMenu",
+    "MixAbstractFurnaceBlockEntity",
+    "MixPlayerAction",
+    "MixLivingEntityAccess",
+    "MixStonecutterMenu",
+    "MixHopperBlockEntity",
+    "MixDispenserBlock",
+    "MixAbstractMinecart",
+    "MixSalvagingMenu",
+    "MixApothEnchantmentMenu",
+    "MixReforgingResultSlot",
+    "MixResultSlot",
+    "MixSlot",
+    "MixPathingStuckHandler",
+    "WallOfFireEntityAccess"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

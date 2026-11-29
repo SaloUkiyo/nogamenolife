@@ -1,0 +1,1 @@
+com.otectus.runicskills.kubejs.Plugin

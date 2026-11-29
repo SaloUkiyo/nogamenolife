@@ -1,0 +1,30 @@
+{
+  "_comment": [
+    "Declared translation debt, so a locale gap is recorded rather than silent.",
+    "Minecraft falls back to en_us for a missing key, so these render as English rather than as a",
+    "raw key -- which is why they are a baseline and not a build failure. checkLangParity fails only",
+    "if a locale regresses past its number here, or if it carries a key en_us does not have, or if a",
+    "shared key's format-placeholder count disagrees with en_us.",
+    "Lower these as translations land. Raising one should be a deliberate, explained change.",
+    "The seven Spanish regional locales have full key coverage as of 2.0.6; other locales intentionally use the en_us fallback."
+  ],
+  "englishKeyCount": 2393,
+  "missingKeysPerLocale": {
+    "ar_sa": 1848,
+    "de_de": 1848,
+    "es_ar": 0,
+    "es_cl": 0,
+    "es_ec": 0,
+    "es_es": 0,
+    "es_mx": 0,
+    "es_uy": 0,
+    "es_ve": 0,
+    "fr_fr": 1848,
+    "hi_in": 1848,
+    "ja_jp": 1848,
+    "ko_kr": 1848,
+    "pt_br": 1848,
+    "ru_ru": 1848,
+    "zh_cn": 1848
+  }
+}
